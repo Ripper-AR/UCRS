@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCRS — Student Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" data-role="student">
+      <div class="sidebar-header">
+        <div class="logo">🎓</div>
+        <h2>UCRS</h2>
+      </div>
+      <nav>
+        <a href="student-dashboard.html" class="active">🏠 Dashboard</a>
+        <a href="course-catalog.html">📚 Course Catalog</a>
+        <a href="my-schedule.html">🗓️ My Schedule</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn ghost small" id="logoutBtn">⎋ Logout</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div></div>
+        <div class="user-info">
+          <span class="role-badge student">Student</span>
+          <span id="userName"></span>
+        </div>
+      </header>
+
+      <section class="grid cards-3">
+        <div class="card stat">
+          <div class="stat-label">Enrolled Courses</div>
+          <div class="stat-value" id="enrolledCount">0</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">Total Credit Hours</div>
+          <div class="stat-value" id="creditHours">0</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">Upcoming Class</div>
+          <div class="stat-value" id="upcomingClass">—</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">Quick Actions</h3>
+        <div class="actions">
+          <a class="btn primary" href="course-catalog.html">Browse Courses</a>
+          <a class="btn" href="my-schedule.html">View Schedule</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">Currently Enrolled</h3>
+        <div id="enrolledList" class="list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    UCRS.initPage('student');
+  </script>
+</body>
+</html>

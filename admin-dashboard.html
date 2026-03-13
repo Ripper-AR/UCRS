@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCRS — Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" data-role="admin">
+      <div class="sidebar-header">
+        <div class="logo">🎓</div>
+        <h2>UCRS</h2>
+      </div>
+      <nav>
+        <a href="admin-dashboard.html" class="active">🏠 Dashboard</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn ghost small" id="logoutBtn">⎋ Logout</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div></div>
+        <div class="user-info">
+          <span class="role-badge admin">Admin</span>
+          <span id="userName"></span>
+        </div>
+      </header>
+
+      <section class="tabs card">
+        <div class="tablist">
+          <button class="tab active" data-tab="courses">📚 Manage Courses</button>
+          <button class="tab" data-tab="students">👥 Manage Students</button>
+          <button class="tab" data-tab="reports">📊 Reports</button>
+        </div>
+        <div class="tabpanel active" id="tab-courses">
+          <div class="toolbar">
+            <button id="addCourseBtn" class="btn primary">＋ Add Course</button>
+          </div>
+          <div id="adminCourseTable" class="table"></div>
+        </div>
+        <div class="tabpanel" id="tab-students">
+          <div id="adminStudentTable" class="table"></div>
+        </div>
+        <div class="tabpanel" id="tab-reports">
+          <canvas id="enrollmentChart" width="900" height="360"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Course</h3>
+        <button id="modalClose" class="icon-btn">✖</button>
+      </div>
+      <div class="modal-body">
+        <form id="courseForm" class="form-grid"></form>
+      </div>
+      <div class="modal-footer">
+        <button id="modalCancel" class="btn ghost">Cancel</button>
+        <button id="modalSave" class="btn primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirm" class="modal hidden">
+    <div class="modal-dialog small">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Confirm</h3>
+        <button id="confirmClose" class="icon-btn">✖</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage">Are you sure?</p>
+      </div>
+      <div class="modal-footer">
+        <button id="confirmCancel" class="btn ghost">Cancel</button>
+        <button id="confirmOk" class="btn danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    UCRS.initPage('admin');
+  </script>
+</body>
+</html>

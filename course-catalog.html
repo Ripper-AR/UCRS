@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCRS — Course Catalog</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" data-role="student">
+      <div class="sidebar-header">
+        <div class="logo">🎓</div>
+        <h2>UCRS</h2>
+      </div>
+      <nav>
+        <a href="student-dashboard.html">🏠 Dashboard</a>
+        <a href="course-catalog.html" class="active">📚 Course Catalog</a>
+        <a href="my-schedule.html">🗓️ My Schedule</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn ghost small" id="logoutBtn">⎋ Logout</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div class="searchbar">
+          <input id="searchInput" type="search" placeholder="Search courses by name, instructor, or room..." />
+          <select id="deptFilter">
+            <option value="">All Departments</option>
+          </select>
+        </div>
+        <div class="user-info">
+          <span class="role-badge student">Student</span>
+          <span id="userName"></span>
+        </div>
+      </header>
+
+      <section class="grid course-grid" id="courseGrid"></section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    UCRS.initPage('student');
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCRS — My Schedule</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" data-role="student">
+      <div class="sidebar-header">
+        <div class="logo">🎓</div>
+        <h2>UCRS</h2>
+      </div>
+      <nav>
+        <a href="student-dashboard.html">🏠 Dashboard</a>
+        <a href="course-catalog.html">📚 Course Catalog</a>
+        <a href="my-schedule.html" class="active">🗓️ My Schedule</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn ghost small" id="logoutBtn">⎋ Logout</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div></div>
+        <div class="user-info">
+          <span class="role-badge student">Student</span>
+          <span id="userName"></span>
+        </div>
+      </header>
+
+      <section class="card">
+        <h3 class="card-title">Weekly Timetable</h3>
+        <div id="timetable" class="timetable"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    UCRS.initPage('student');
+  </script>
+</body>
+</html>

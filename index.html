@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCRS — Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-container">
+    <div class="brand">
+      <div class="logo">🎓</div>
+      <div>
+        <h1>University Course Registration System</h1>
+        <p class="muted">Please sign in to continue</p>
+      </div>
+    </div>
+
+    <div class="card auth-card">
+      <h2 class="card-title">Login</h2>
+      <form id="loginForm" class="form-grid">
+        <label>
+          <span>Role</span>
+          <select id="role" required>
+            <option value="student">Student</option>
+            <option value="instructor">Instructor</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+        <label>
+          <span>Email</span>
+          <input id="email" type="email" placeholder="name@university.edu" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="password" type="password" placeholder="••••••••" required />
+        </label>
+        <button type="submit" class="btn primary full">Sign In</button>
+        <button id="demoLogin" type="button" class="btn ghost full">Demo Login</button>
+      </form>
+      <p class="tiny muted">Demo accounts are pre-filled for a quick walkthrough.</p>
+    </div>
+
+    <footer class="auth-footer">© <span id="year"></span> UCRS. All rights reserved.</footer>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
